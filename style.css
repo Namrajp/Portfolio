@@ -21,6 +21,7 @@ html {
 }
 body {
   margin: 0;
+  overflow-x: hidden;
 }
 .container {
   width: 80%;
@@ -28,13 +29,7 @@ body {
   max-width: 1400px;
 }
 
-.title {
-  text-align: center;
-  margin-bottom: 3rem;
-}
-.title span {
-  border-bottom: 3px solid var(--color-orange);
-}
+
 .flex {
   display: flex;
   gap: 1rem;
@@ -54,13 +49,32 @@ a {
   color: inherit;
 }
 
-/* <!-- google fonts --> */
-
+.title {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.title span {
+  border-bottom: 3px solid var(--color-orange);
+}
 .wrapper {
   background: var(--bg-body);
   min-height: 100vh;
 }
 
+/* <!-- dark mode toggler --> */
+[for="darkMode"] {
+  position: fixed;
+  top: 7rem;
+  left: 3rem;
+}
+
+[for="darkMode"]:hover {
+  cursor: pointer;
+  transform: scale(1.3);
+  transition: all 0.3s;
+}
+
+/* <!-- navbar --> */
 header {
   box-shadow: var(--shadow);
   position: sticky;
@@ -73,8 +87,6 @@ header .header {
   align-items: center;
   padding: 1rem 0;
 }
-
-/* <!-- navbar --> */
 
 .logo {
   font-size: 1.3rem;
@@ -109,18 +121,7 @@ header .header {
   color: var(--color-orange);
   transition: all 0.3s;
 }
-/* <!-- dark mode toggler --> */
-[for="darkMode"] {
-  position: fixed;
-  top: 7rem;
-  left: 3rem;
-}
 
-[for="darkMode"]:hover {
-  cursor: pointer;
-  transform: scale(1.3);
-  transition: all 0.3s;
-}
 
 /* Applying dark mode feature */
 
@@ -138,8 +139,9 @@ header .header {
 /* hero section */
 .hero-section {
   margin-top: 4rem;
-  max-height: 60vh;
-  padding-top: 7rem;
+  min-height: 60vh;
+  padding-top: 10rem;
+  margin-bottom: 7rem;
 }
 
 .hero {
@@ -179,13 +181,10 @@ header .header {
   grid-area: right;
   justify-content: flex-end;
   align-items: left;
-  margin-top: -7rem;
 }
 
 /* <!-- banner section --> */
 .banner {
-  margin-top: 4rem;
-
   box-shadow: var(--shadow);
   border: 1px solid var(--border-color);
   border-radius: 50px;
@@ -223,10 +222,10 @@ header .header {
   background: grey;
 }
 /* <!-- skills section --> */
-.skills-container {
-  margin-top: 4rem;
-}
 .skills {
+  padding-top: 6rem;
+}
+.skills-container {
   justify-content: space-between;
 }
 
@@ -256,11 +255,12 @@ header .header {
 }
 /* <!-- about me section --> */
 .about {
-  margin-top: 5rem;
   background: rgb(188, 228, 188);
-  padding: 7rem;
+  padding: 6rem 0;
+  margin-bottom: 3rem;
+
 }
-.about .myImg {
+.about .my-Img {
   width: 40%;
 }
 .about .my-bio > h2 {
@@ -289,8 +289,8 @@ header .header {
 }
 /* <!-- contact section --> */
 .contact {
-  padding-top: 7rem 0;
   margin: auto;
+  padding-top: 7rem 0;
   width: 400px;
   margin-top: 5rem;
   margin-bottom: 5rem;
@@ -354,4 +354,85 @@ footer .top ul li {
   position: fixed;
   right: 20px;
   bottom: 60px;
+}
+
+#hamburgerMenu {
+  display: none;
+}
+[for="hamburgerMenu"] {
+  display: none;
+}
+/* Media Query */
+@media (max-width: 768px) {
+
+  [for="hamburgerMenu"] {
+  cursor: pointer;
+  display: block;
+}
+  .menu {
+    /* display: none; */
+    position: absolute;
+    top: 3.7rem;
+    background: var(--bg-body);
+    width: 250px;
+    height: 100vh;
+
+    box-shadow: var(--shadow);
+
+    left: 100vw;
+    transition: all 0.5s;
+  }
+  .menu .navigation {
+     flex-direction: column;
+     font-size: 1.3rem;
+  }
+  .menu .navigation li {
+    line-height: 2.5rem;
+  }
+
+  #hamburgerMenu:checked + .menu {
+    left: calc(100vw - 250px);
+  }
+
+
+  /* hero */
+  .hero {
+  grid-template-areas:
+   "right" 
+   "left";
+}
+.hero .right {
+  justify-content: center;
+  align-items: center;
+}
+.hero .right img {
+  width: 60%;
+  margin-bottom: 3rem;
+}
+
+/* banner */
+.banner .info-divider {
+  display: none;
+}
+.banner {
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: 20%;
+}
+
+/* projects */
+
+.projects .project-container {
+  grid-template-columns: 1fr;
+}
+
+/* about  */
+.about-info {
+  flex-direction: column;
+    align-items: center;
+}
+.about .my-Img {
+  width: 100%;
+}
+
 }
