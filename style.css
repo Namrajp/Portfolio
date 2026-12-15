@@ -1,13 +1,16 @@
 :root {
-  --bg-body: rgb(212, 242, 252);
   --color-orange: orangered;
-
   --color-dark: #2a2a2a;
+  
+  --bg-body: rgb(212, 242, 252);
   --text-color: var(--color-dark);
+  --shadow: 4px -2px 40px 9px rgba(128, 128, 128, 0.404);
+  --border-color: var(--color-dark);
+  
   --dark-bg: var(--color-dark);
   --dark-text-color: white;
+  --dark-border-color: white;
 
-  --shadow: 4px -2px 40px 9px rgba(128, 128, 128, 0.404);
 }
 html {
   /* scroll-behaviour: smooth; */
@@ -25,6 +28,13 @@ body {
   max-width: 1400px;
 }
 
+.title {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.title span {
+  border-bottom: 3px solid var(--color-orange);
+}
 .flex {
   display: flex;
   gap: 1rem;
@@ -118,6 +128,7 @@ header .header {
   /*+ means adj ele*/
   --bg-body: var(--dark-bg);
   color: var(--dark-text-color);
+  --border-color: var(--dark-border-color);
 }
 
 #darkMode {
@@ -170,13 +181,73 @@ header .header {
   margin-top: -7rem;
 }
 
-.right img {
-  /* height: 115%; */
-  /* width: 100%; */
-}
 /* <!-- banner section --> */
+.banner {
+  margin-top: 4rem;
+
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  padding: 2rem;
+  
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-content: center;
+}
+.info-content >  div:first-child {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--color-orange);
+  font-size: 2rem;
+  color: white;
+}
+
+.info-content {
+  justify-content: center;
+  align-items: center;
+}
+.info-content > div span {
+  font-weight: bolder;
+  font-size: 1.3rem;
+  letter-spacing: 5px;
+}
+.info-content > div p {
+  color: var(--color-orange);
+}
+
+.info-divider {
+  width: 2px;
+  height: 70px;
+  background: grey;
+}
 /* <!-- skills section --> */
+.skills-container {
+  margin-top: 4rem;
+}
+.skills {
+  justify-content: space-between;
+}
+
+.icon-container i {
+  font-size: 3rem;
+}
 /* <!-- project section --> */
 /* <!-- about me section --> */
+.about {
+  background: rgb(188, 228, 188);
+  padding-top: 2rem;
+}
+
+.info-bio > h3 {
+  font-weight: bolder;
+  font-size: 1.6rem;
+  letter-spacing: 5px;
+}
+.info-bio {
+  flex-direction: column;
+}
+
+
 /* <!-- contact section --> */
 /* <!-- footer section --> */
