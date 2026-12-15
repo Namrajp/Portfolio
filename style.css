@@ -13,7 +13,7 @@
 
 }
 html {
-  /* scroll-behaviour: smooth; */
+  scroll-behavior:smooth;
 }
 
 * {
@@ -63,7 +63,7 @@ a {
 
 header {
   box-shadow: var(--shadow);
-  position: static;
+  position: sticky;
   top: 0;
   background: var(--bg-body);
 }
@@ -139,6 +139,7 @@ header .header {
 .hero-section {
   margin-top: 4rem;
   max-height: 60vh;
+  /* padding-top: 7rem; */
 }
 
 .hero {
@@ -232,22 +233,125 @@ header .header {
 .icon-container i {
   font-size: 3rem;
 }
+
 /* <!-- project section --> */
+
+.projects {
+  margin-top: 5rem;
+}
+.projects .project-container {
+  grid-template-columns: repeat(2, 1fr);
+}
+.project-card .links {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+  gap: 1rem;
+}
+
+.project-card {
+  box-shadow: var(--shadow);
+  border-radius: 5px;
+  padding-bottom: 3rem;
+}
 /* <!-- about me section --> */
 .about {
+  margin-top: 5rem;
   background: rgb(188, 228, 188);
-  padding-top: 2rem;
+  padding: 7rem;
 }
-
-.info-bio > h3 {
+.about .myImg {
+  width: 40%;
+}
+.about .my-bio > h2 {
   font-weight: bolder;
-  font-size: 1.6rem;
+  font-size: 2rem;
   letter-spacing: 5px;
+  margin-bottom: 3rem;
 }
-.info-bio {
+.my-bio {
   flex-direction: column;
 }
+.about .my-bio p:nth-child(4), .my-bio .tag {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
 
-
+.my-bio .tag + div > span {
+  padding: 0.8rem 1.2rem;
+  border-radius: 5px;
+}
+.my-bio .tag + div > span:hover {
+  background: grey;
+  cursor: pointer;
+  transform: scale(1.3);
+  /* transition: all o.5s; */
+}
 /* <!-- contact section --> */
+.contact {
+  padding-top: 7rem 0;
+  margin: auto;
+  width: 400px;
+  margin-top: 5rem;
+  margin-bottom: 5rem;
+}
+
+.contact .social {
+  font-size: 4rem;
+  justify-content: space-between;
+}
+
+.contact h3 {
+  text-align: center;
+  padding: 3rem 0;
+}
+.contact .email-section {
+  background: black;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 40px;
+  gap: 3rem;
+}
+.email-section span {
+  
+  font-size: 1.5rem;
+}
+.email-icon {
+  background: var(--color-orange);
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+}
 /* <!-- footer section --> */
+footer {
+  /* min-height: 30vh; */
+  background: #000;
+  color: white;
+  flex-direction: column;
+  padding-top: 5rem;
+}
+
+footer .top {
+  margin-bottom: 5rem;
+  gap: 5rem;
+}
+
+footer .top ul {
+  list-style-type: none;
+  padding-inline-start: 0;
+}
+footer .top ul li {
+  line-height: 1.5rem;
+}
+.goUp {
+  font-size: 3rem;
+  background: var(--color-orange);
+  height: 70px;
+  width: 70px;
+
+  border-radius: 50%;
+  position: fixed;
+  right: 20px;
+  bottom: 60px;
+}
