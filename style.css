@@ -248,6 +248,31 @@ header .header {
   gap: 1rem;
 }
 
+.project-card .project-illustration {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px 5px 0 0;
+  color: #fff;
+  background: linear-gradient(135deg, #102a43, #0f766e);
+}
+
+.finance-art {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  font-family: sans-serif;
+}
+
+.finance-art i {
+  color: #fbbf24;
+  font-size: 4rem;
+}
+
+.finance-art strong {
+  font-size: 1.8rem;
+}
+
 .project-card {
   box-shadow: var(--shadow);
   border-radius: 5px;
